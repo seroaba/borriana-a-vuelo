@@ -1,0 +1,2 @@
+{"name":"Borriana a vuelo","short_name":"Borriana","description":"Vuela en parapente sobre Borriana: retos, naranjas y vuelo libre.","lang":"es","id":"./","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"any","background_color":"#1763ab","theme_color":"#1763ab","categories":["games"],
+"icons":[{"src":"iconos/192.png","sizes":"192x192","type":"image/png"},{"src":"iconos/512.png","sizes":"512x512","type":"image/png"},{"src":"iconos/512-m.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
