@@ -164,7 +164,8 @@ function triaFoto(){
  FOTO=BASE+d+'vec3 fotoV(vec2 p){vec2 dx=dFdx(p),dy=dFdy(p);vec3 c=fotoB(p);\n'+c+'return grad(c);}\n'}
 const VIVA={on:false,L:[],cua:0,fets:[],K:.7674449639791253,W:40075016.68,ox:-9345.06790779888,oz:-4849911.594937945,
  url:(z,x,y)=>`https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix=${z}&TileCol=${x}&TileRow=${y}`,
- async baixa(z,x,y,o){const r=await fetch(this.url(z,x,y),o);if(!r.ok)throw Error(r.status);const b=await r.blob();if(!/image/.test(b.type))throw Error('no es imagen');const m=[await bmp(b)];
+ url2:(z,x,y)=>`https://tms-pnoa-ma.idee.es/1.0.0/pnoa-ma/${z}/${x}/${(1<<z)-1-y}.jpeg`,
+ async baixa(z,x,y,o,n=0){const r=await fetch(z<20&&(x+y+n)%2?this.url2(z,x,y):this.url(z,x,y),o);if(!r.ok)throw Error(r.status);const b=await r.blob();if(!/image/.test(b.type))throw Error('no es imagen');const m=[await bmp(b)];
   for(let k=1;k<6;k++){const w=256>>k;try{m.push(await createImageBitmap(m[k-1],{resizeWidth:w,resizeHeight:w,resizeQuality:'medium'}))}catch(e){const c=document.createElement('canvas');c.width=c.height=w;c.getContext('2d').drawImage(m[k-1],0,0,w,w);m.push(c)}}return m},
  async prova(){if(navigator.onLine===false||!R.capabilities.isWebGL2)return;try{const a=new AbortController(),t=setTimeout(()=>a.abort(),5000);await this.baixa(17,65505,49673,{signal:a.signal});clearTimeout(t);this.on=true}catch(e){return}
   const gran=Math.min(R.capabilities.maxTextureSize/256,16),N=mobil?((navigator.deviceMemory||6)>=6?12:10):gran;
@@ -186,8 +187,8 @@ const VIVA={on:false,L:[],cua:0,fets:[],K:.7674449639791253,W:40075016.68,ox:-93
   // sube a la gráfica unas pocas por fotograma
   for(let u=0;u<(viu?2:99)&&this.fets.length;u++){const{L,q,k,x,y,m}=this.fets.shift();if(q.x===x&&q.y===y){R.state.bindTexture(g.TEXTURE_2D,L.id);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.pixelStorei(g.UNPACK_ALIGNMENT,4);const X=k%L.N,Y=k/L.N|0;m.forEach((b,l)=>g.texSubImage2D(g.TEXTURE_2D,l,X*(256>>l),Y*(256>>l),g.RGBA,g.UNSIGNED_BYTE,b));R.state.unbindTexture();q.e=3;if(!viu)q.f=1}for(const b of m)b.close?.()}
   // pide las que faltan, primero las más cercanas
-  if(this.cua<10&&(this.rel=(this.rel||0)-dt)<0){this.rel=.08;const l=[];this.L.forEach((L,i)=>L.slot.forEach((q,k)=>{if(q.e===1&&(q.t||0)<temps){const dx=(q.x+.5-L.cx)/L.s-cam.position.x,dz=(q.y+.5-L.cz)/L.s-cam.position.z;l.push([Math.hypot(dx,dz)/L.mida+(L.z===20?6:0),L,q,k])}}));l.sort((a,b)=>a[0]-b[0]);
-   for(const[,L,q,k]of l.slice(0,10-this.cua)){const{x,y}=q,c=q.c=new AbortController();q.e=2;this.cua++;this.baixa(L.z,x,y,{signal:c.signal}).then(m=>this.fets.push({L,q,k,x,y,m})).catch(()=>{if(q.x===x&&q.y===y){q.n++;q.e=q.n>4?4:1;q.t=temps+q.n*2}}).finally(()=>this.cua--)}}},
+  if(this.cua<20&&(this.rel=(this.rel||0)-dt)<0){this.rel=.08;const l=[];this.L.forEach((L,i)=>L.slot.forEach((q,k)=>{if(q.e===1&&(q.t||0)<temps){const dx=(q.x+.5-L.cx)/L.s-cam.position.x,dz=(q.y+.5-L.cz)/L.s-cam.position.z;const D_=Math.hypot(dx,dz);l.push([D_/L.mida*(1.45-.45*(dx*Math.sin(E.h)-dz*Math.cos(E.h))/(D_+1))+(L.z===20?5:L.z===19?1:0),L,q,k])}}));l.sort((a,b)=>a[0]-b[0]);
+   for(const[,L,q,k]of l.slice(0,20-this.cua)){const{x,y}=q,c=q.c=new AbortController();q.e=2;this.cua++;this.baixa(L.z,x,y,{signal:c.signal},q.n).then(m=>this.fets.push({L,q,k,x,y,m})).catch(()=>{if(q.x===x&&q.y===y){q.n++;q.e=q.n>4?4:1;q.t=temps+q.n*2}}).finally(()=>this.cua--)}}},
  falten(){return this.on?this.fets.length+this.cua+this.L.reduce((s,L)=>s+L.slot.filter(q=>q.e===1||q.e===2).length,0):0}};
 function terreny(){
  const rs=[0,60,160,400,1000,2600,6500,16000,42000],N=40,p=[],ix=[];
@@ -923,9 +924,10 @@ function pas(dt){
  camara(dt);VIVA.mou(dt);sol3.position.set(cam.position.x,0,cam.position.z);cotxes(Math.min(dt,.1));planta(P.x,P.z);
  if(n%20===0){const T2=[...TERM].sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z));petals.forEach((m,i)=>m.material.uniforms.uC.value.set(T2[i].x,T2[i].z,T2[i].r,0));for(let i=0;i<54;i++){const t=T2[i%4];if(gavC.array[i*3]!==t.x+14){gavC.setXYZ(i,t.x+14,120+(i%4)*70,t.z);gavC.needsUpdate=true}}}
  partida(dt);viuen(dt,n);fanals.visible=U.uNit.value>.12;hud(dt,n);if(n%10===0)sona();n++}
+const nit={fix:false,abans:0,t:0};
 function quadre(t){if(!viu)return;requestAnimationFrame(quadre);const dt=Math.min((t-ant)/1000||.016,.1);
  lent=lerp(lent,t-ant>250?lent:t-ant,.04);ant=t;pas(dt);dibuixa();
- if(n>90&&n%60===0){if(lent>27&&dpr>.8){dpr=Math.max(.8,dpr*.85);mida()}else if(lent>40&&casesOmbra.visible)casesOmbra.visible=false}}
+ if(n>150&&n%75===0&&!nit.fix&&viu){if(nit.abans){if(lent>nit.t*.90){dpr=nit.abans;nit.fix=true;mida()}nit.abans=0}else if(lent>27&&dpr>.9){nit.abans=dpr;nit.t=lent;dpr=Math.max(.9,dpr*.80);mida()}else if(lent>42&&casesOmbra.visible)casesOmbra.visible=false}}
 
 async function arranca(dades){
  try{
