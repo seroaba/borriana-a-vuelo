@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Borriana a vuelo</title>
-<meta name="description" content="Vuela en parapente sobre la Borriana real: retos, naranjas y vuelo libre.">
+<meta name="description" content="Vuela en parapente sobre la Borriana real: sin prisa, desde el campanario hasta el mar.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="iconos/192.png"><link rel="apple-touch-icon" href="iconos/180.png">
@@ -29,14 +29,14 @@ button:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
 #inici.fora{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 #inici h1{font:400 clamp(46px,13vw,92px)/.92 Shrikhand,Georgia,serif;margin:0;color:var(--crema);text-shadow:0 3px 0 var(--fulla),0 8px 26px #0b3a5466;max-width:8ch}
 #comptes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-#comptes span{display:inline-flex;align-items:center;gap:6px;background:#fff3d6ee;border-radius:99px;padding:5px 13px 5px 9px;font-weight:800}
+#comptes #mest{padding-left:13px}#comptes span{display:inline-flex;align-items:center;gap:6px;background:#fff3d6ee;border-radius:99px;padding:5px 13px 5px 9px;font-weight:800}
 #comptes #mrang{padding-left:13px;background:var(--fulla);color:var(--crema)}
 #comptes svg,#saldoh svg{width:20px;height:20px}
 #peu{width:min(440px,100%);pointer-events:auto;display:grid;gap:10px}
 #vola{width:100%;min-height:66px;border-radius:22px 22px 22px 6px;background:var(--tar);font-weight:800;font-size:22px;box-shadow:inset 0 -5px 0 #c9650077;padding:0 18px}
 #vola:active{transform:translateY(2px)}
 #vola[disabled]{background:linear-gradient(90deg,var(--tar) var(--p,0%),#f3dcae 0);box-shadow:none;cursor:default}
-#tres{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px}
+#tres{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
 #tres button{min-height:52px;border-radius:16px;background:var(--crema);font-weight:800;box-shadow:inset 0 -4px 0 #d9bd8088;padding:0 6px}
 #tres button:active{transform:translateY(2px)}
 #inici.carrega #tres,#inici.carrega #comptes{opacity:0;pointer-events:none}
@@ -50,11 +50,11 @@ button:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
 </style>
 <section id="inici" class="carrega">
   <div><h1>Borriana a vuelo</h1>
-  <div id="comptes"><span id="mrang"></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17.2 6.2 20.400l1.300-6.500L2.700 9.400l6.500-.8z" fill="#ff9a1f" stroke="none"/></svg><b id="mest"></b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8" fill="#ff8a10" stroke="none"/><path d="M12 6c1-3 4-4 7-3-1 3-4 4-7 3z" fill="#2f7d3a" stroke="none"/></svg><b id="mnar"></b></span></div></div>
+  <div id="comptes"><span id="mest"></span></div></div>
   <div id="peu">
     <div id="repte" hidden></div>
     <button id="vola" disabled>Hinchando la vela</button>
-    <div id="tres"><button id="bret">Retos</button><button id="blli">Vuelo libre</button><button id="btal">Taller</button></div>
+    <div id="tres"><button id="blli">Postales</button><button id="bret">Retos</button><button id="btal">Velas</button></div>
     <button id="inst" class="fosc" hidden>Instalar en el móvil</button>
     <p id="instp" hidden></p>
     <details id="credit"><summary>Créditos</summary><p>Foto aérea y alturas: obra derivada de PNOA y LiDAR-PNOA, CC BY 4.0 <a href="https://www.scne.es">scne.es</a>. Edificios: Dirección General del Catastro. Mapa: <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. Fachadas imaginadas. Sonidos: Kenney, dominio público (CC0).</p></details>
@@ -119,7 +119,8 @@ button:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
 #fita.fora svg{display:block;transform:rotate(var(--g,0deg)) scale(1.35)}
 #fita span{position:absolute;left:0;top:-10px;transform:translateX(-50%);font-weight:800;font-size:15px;white-space:nowrap}
 #fita.fora span{top:22px}
-#noms span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;padding:2px 10px;border-radius:99px 99px 99px 3px;background:#fff3d6e0;color:var(--fulla);text-shadow:none;will-change:transform}
+#noms span{position:absolute;left:0;top:0;white-space:nowrap;font-size:15px;font-weight:700;padding:0 0 13px 7px;border-left:1.500px solid #fff3d6cc;color:#fffaf0;text-shadow:0 1px 5px #06283a,0 0 2px #06283a;will-change:transform}
+#noms .feta{font-weight:500;border-color:#fff3d666}
 #palanca{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #fff3d699;opacity:0;transition:opacity .2s}
 #palanca i{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#fff3d6cc}
 #terra{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);min-height:54px;padding:0 28px;border-radius:99px;background:var(--tar);color:var(--fulla);font-weight:800;pointer-events:auto;text-shadow:none;white-space:nowrap}
@@ -166,6 +167,25 @@ button:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
 @media(orientation:landscape){#avis{top:max(14px,3%)}#cartell{top:10%}}
 @media(max-height:480px){#botons{grid-auto-flow:column}#terra{bottom:24px}#ajuda{bottom:20px}#inici h1{font-size:44px}#mult{font-size:20px;min-height:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.gran .est.si,.pop{animation:none}}
+
+[data-mode=lliure] #fita.fora svg{width:22px;height:22px;left:-11px;top:-11px;stroke-width:2;transform:rotate(var(--g,0deg))}[data-mode=lliure] #fita span{font-weight:600;font-size:14px}[data-mode=lliure] #fita.fora span{top:16px}
+#foto{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;background:#fff3d6f2;box-shadow:0 0 0 4px #06283a33;pointer-events:auto;display:grid;place-items:center;transition:background .25s,transform .25s}
+#foto svg{width:34px;height:34px;fill:none;stroke:var(--fulla);stroke-width:1.800;stroke-linejoin:round}
+#foto.ara{background:var(--tar);transform:scale(1.12)}#foto:active{transform:scale(.94)}
+[data-mode=lliure] #alt{font-size:27px}[data-mode=lliure] #alt small{font-size:14px}[data-mode=lliure] #vel{font-size:14px;margin-top:2px}[data-mode=lliure] #var{width:5px;height:44px}
+[data-mode=lliure] #mapa{width:88px;height:87px;border-width:2px;transition:opacity .8s}[data-mode=lliure] #dades,[data-mode=lliure] #botons{transition:opacity .8s}
+#hud.calma #dades,#hud.calma #mapa,#hud.calma #botons{opacity:.45}
+[data-mode=lliure] #ajuda{bottom:116px;left:auto;right:18px;transform:none;padding:7px 15px;border-radius:99px 99px 6px 99px}
+#flaix{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}#flaix.on{animation:flaix .5s ease-out}@keyframes flaix{0%{opacity:.95}100%{opacity:0}}
+.foto img{display:block;width:100%;border-radius:10px}
+.foto p{margin:0 0 4px}.foto .nou{background:var(--fulla);color:var(--crema);border-radius:14px;padding:9px 14px}
+.foto .dos{display:grid;grid-template-columns:1fr 1fr;gap:9px}.foto .dos button{min-height:50px;border-radius:16px;background:#fffaf0;font-weight:700;box-shadow:inset 0 -3px 0 #e6cf9d}
+#full .album{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.album li{background:#fffaf0;border-radius:12px;padding:8px 8px 12px}.album img,.album canvas{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:7px;background:#e6d3a4}
+.album .falta canvas{filter:grayscale(.75) brightness(.95);opacity:.55}
+.album strong{display:block;font-size:16px;line-height:1.2;margin-top:8px}.album span{display:block;font-size:14px;line-height:1.3;font-weight:500;margin-top:3px}
+.album button{width:100%;min-height:42px;border-radius:12px;background:var(--fulla);color:var(--crema);font-weight:700;margin-top:8px}
+#full[data-t=Postales] #fullc{max-width:900px;min-height:100%}
 </style>
 <div id="hud" hidden>
   <div id="noms"></div>
@@ -174,11 +194,11 @@ button:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
   <div id="marca" hidden><div id="gran">0</div><div id="petit"></div><div id="mult"></div></div>
   <div id="botons">
     <button id="bpausa" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
-    <button id="bcam" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
-    <button id="bhora" class="lliure" aria-label="Cambiar la luz del día"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
-    <button id="bllocs" class="lliure" aria-label="Lugares"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg></button>
+    <button id="bcam" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></button>
+    <button id="bhora" hidden aria-label="Cambiar la luz del día"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
+    <button id="bllocs" hidden aria-label="Lugares"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg></button>
     <button id="bso" hidden aria-label="Sonido"><i id="ones"></i></button>
-    <button id="bnet" class="lliure" aria-label="Ocultar o mostrar los controles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></button>
+    <button id="bnet" hidden aria-label="Ocultar o mostrar los controles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg></button>
   </div>
   <div id="avis" role="status"><h2></h2><p></p></div>
   <div id="cartell"></div>
@@ -189,9 +209,11 @@ button:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
   <div id="ajuda" hidden></div>
   <div id="palanca"><i></i></div>
   <button id="terra" hidden>Volver a despegar</button>
+  <button id="foto" hidden aria-label="Hacer una foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
   <div id="gas"><svg id="anell" viewBox="0 0 104 104"><circle cx="52" cy="52" r="46"/><circle cx="52" cy="52" r="46"/></svg><button id="imp2" hidden>Impulso</button><button id="puja">Subir</button></div>
 </div>
 <section id="llocs" aria-label="Lugares"><header><h2>Lugares</h2><button id="tanca">Seguir volando</button></header><ul></ul></section>
+<div id="flaix"></div>
 <div id="full" role="dialog" aria-label="Menú"><div id="fullc"></div></div>
 
 <script src="three.min.js"></script>
