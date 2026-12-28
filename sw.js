@@ -1,5 +1,5 @@
 // Guarda el juego en el móvil: después de la primera partida funciona sin conexión.
-const V='borriana-a6c18879';
+const V='borriana-c55b54cc';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
